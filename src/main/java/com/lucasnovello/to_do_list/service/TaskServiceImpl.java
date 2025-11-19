@@ -59,4 +59,21 @@ public class TaskServiceImpl implements TaskService{
                 .map(TaskMapper::toResponse)
                 .toList();
     }
+
+    @Override
+    public TaskResponseDTO markAsCompleted(Long id) {
+
+        // 1. Buscar la tarea por el id. Buscar en la BD y guardar en variable local
+        Task task = taskRepository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
+
+        //  2. Cambia el estado a true. Modificar la variable local (solo en memoria)
+        task.setCompleted(true);
+
+        // 3. Guarda en la base de datos / update la usa de variable local
+        Task updatedTask = taskRepository.save(task);
+
+        // 4. Convertir a DTO y volver
+        return TaskMapper.toResponse(updatedTask);
+    }
+
 }

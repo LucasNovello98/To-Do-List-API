@@ -17,4 +17,6 @@ public interface TaskService {
 
     List<TaskResponseDTO> findAll();
 
+    TaskResponseDTO markAsCompleted(Long id);
+
 }

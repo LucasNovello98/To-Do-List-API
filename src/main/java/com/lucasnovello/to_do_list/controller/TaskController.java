@@ -51,6 +51,13 @@ public class TaskController {
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("/{id}/completed")
+    public ResponseEntity<TaskResponseDTO> markasCompleted(@PathVariable Long id) {
+        TaskResponseDTO task = taskService.markAsCompleted(id);
+        return ResponseEntity.ok(task);
+    }
+
+
 
 
 
